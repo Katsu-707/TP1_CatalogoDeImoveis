@@ -23,6 +23,12 @@ if ($imovel === null) {
     header('Location: index.php');
     exit;
 }
+
+//redireciona se o imóvel estiver indisponível
+if (!$imovel['disponivel']) {
+    header('Location: index.php');
+    exit;
+}
 ?>
 
 <?php require 'header.php'; //inclui o cabeçalho do site ?>
