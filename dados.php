@@ -9,6 +9,7 @@ $itens = [
 
 
 // Use apenas o array do domínio escolhido pelo grupo.
-// Mínimo obrigatório: 6 itens com 3 categorias distintas.
+// Mínimo obrigatório: 6 itens com 3 categorias distintas. 
+//Teste
 
 ?>
