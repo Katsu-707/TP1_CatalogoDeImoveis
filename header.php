@@ -8,6 +8,6 @@
     <header class="bg-secondary">
         <h1 class="text-white py-3 p-5">Quadrivago</h1>
     </header>
-    <hr class="py-5 m-0">
+    <hr class="m-0">
 
     <div class="container flex-grow-1 my-4">
