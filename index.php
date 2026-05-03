@@ -23,7 +23,7 @@
     echo "</thead><tbody>";
 
     foreach ($itens as $item) {
-        if ($item['categoria'] == $categoria || $categoria == 'Todos') {
+        if ($item['categoria'] == $categoria || $categoria == 'Todos' || $categoria == null) {
             echo "<tr>";
 
             echo "<td>{$item['nome']}</td>";
