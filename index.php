@@ -1,10 +1,17 @@
 <?php
 require "dados.php";
+require "header.php";
 
 $categoria = $_GET['categoria'] ?? null;
-?>
 
-<?php require "header.php"; ?>
+$itensFiltrados = array_filter($itens, function($item) use ($categoria) {
+    if ($categoria === null || $categoria === 'Todos') {
+        return true;
+    }
+
+    return $item['categoria'] === $categoria;
+});
+?>
 
 <table class='table table-striped table-bordered table-hover w-auto ms-auto'>
     <thead class='table-light'>
@@ -28,28 +35,26 @@ $categoria = $_GET['categoria'] ?? null;
         </tr>
     </thead>
     <tbody>
-        <?php foreach ($itens as $item): ?>
-            <?php if ($item['categoria'] == $categoria || $categoria == 'Todos' || $categoria == null): ?>
-                <tr>
-                    <td><?= $item['nome'] ?></td>
-                    <td><?= $item['categoria'] ?></td>
-                    <td>R$ <?= number_format($item['valor'], 2, ',', '.') ?></td>
-                    <td>
-                        <?php if ($item['disponivel'] == 1): ?>
-                            <span class='badge bg-success'>Disponível</span>
-                        <?php else: ?>
-                            <span class='badge bg-danger'>Indisponível</span>
-                        <?php endif; ?>
-                    </td>
-                    <td>
-                        <?php if ($item['disponivel'] == 1): ?>
-                            <a class='btn btn-primary' href='detalhes.php?id=<?= $item['id'] ?>'>Ver detalhes</a>
-                        <?php else: ?>
-                            <a class='btn btn-secondary' disabled>Indisponível</a>
-                        <?php endif; ?>
-                    </td>
-                </tr>
-            <?php endif; ?>
+        <?php foreach ($itensFiltrados as $item): ?>
+            <tr>
+                <td><?= $item['nome'] ?></td>
+                <td><?= $item['categoria'] ?></td>
+                <td>R$ <?= number_format($item['valor'], 2, ',', '.') ?></td>
+                <td>
+                    <?php if ($item['disponivel'] == 1): ?>
+                        <span class='badge bg-success'>Disponível</span>
+                    <?php else: ?>
+                        <span class='badge bg-danger'>Indisponível</span>
+                    <?php endif; ?>
+                </td>
+                <td>
+                    <?php if ($item['disponivel'] == 1): ?>
+                        <a class='btn btn-primary' href='detalhes.php?id=<?= $item['id'] ?>'>Ver detalhes</a>
+                    <?php else: ?>
+                        <a class='btn btn-secondary' disabled>Indisponível</a>
+                    <?php endif; ?>
+                </td>
+            </tr>
         <?php endforeach; ?>
     </tbody>
 </table>
