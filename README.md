@@ -1,7 +1,7 @@
 <h1 align="center"> Catálogo de imoveis</h1>
 
 <p align="center">
-  Aplicação em <b>PHP</b>
+  Aplicação em <b>PHP, html</b> com uso de <b>Bootstrap</b>
 </p>
 
 <hr>
@@ -12,7 +12,7 @@
   <li><b>Instituição:</b> CEFET-MG - Campus Contagem</li>
   <li><b>Curso:</b> Informática</li>
   <li><b>Ano:</b> 3º ano</li>
-  <li><b>Disciplina:</b> LLP2</li>
+  <li><b>Disciplina:</b> Web2</li>
 </ul>
 
 <hr>
